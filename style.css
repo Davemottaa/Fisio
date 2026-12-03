@@ -1,13 +1,13 @@
       :root {
         color-scheme: light;
-        --primary: #ef93c2;
-        --primary-dark: #a33770;
-        --secondary: #93c2ef;
-        --ink: #38342f;
-        --muted: #777169;
-        --paper: #f7f3ec;
-        --white: #fffdf9;
-        --line: #e9e1d7;
+        --primary: #e8a6bd;
+        --primary-dark: #9b536e;
+        --secondary: #f3dce4;
+        --ink: #49333d;
+        --muted: #796671;
+        --paper: #fcf6f8;
+        --white: #fffdfE;
+        --line: #ebdde3;
         --serif: "Playfair Display", Georgia, serif;
         --sans: "DM Sans", sans-serif;
       }
@@ -105,7 +105,7 @@
       .topbar {
         position: relative;
         z-index: 3;
-        border-bottom: 1px solid rgb(56 52 47 / 8%);
+        border-bottom: 1px solid rgb(73 51 61 / 8%);
       }
 
       .nav {
@@ -154,7 +154,7 @@
         display: flex;
         align-items: center;
         gap: 31px;
-        color: #625e57;
+        color: var(--muted);
         font-size: 12px;
       }
 
@@ -192,7 +192,7 @@
         left: -180px;
         width: 370px;
         height: 370px;
-        border: 1px solid rgb(239 147 194 / 20%);
+        border: 1px solid rgb(232 166 189 / 28%);
         border-radius: 50%;
         content: "";
         pointer-events: none;
@@ -264,7 +264,12 @@
         place-items: center;
         border-radius: 50%;
         background: var(--secondary);
-        color: var(--ink);
+        color: var(--primary-dark);
+      }
+
+      .hero-note-mark svg {
+        width: 14px;
+        height: 14px;
       }
 
       .hero-photo-wrap {
@@ -282,7 +287,7 @@
         height: 490px;
         object-fit: cover;
         object-position: center 42%;
-        background: #f6d5e5;
+        background: var(--secondary);
       }
 
       .hero-photo-wrap::before {
@@ -310,10 +315,16 @@
         background: var(--secondary);
       }
 
-      .caption-flower {
-        color: var(--primary-dark);
-        font-family: var(--serif);
-        font-size: 27px;
+      .caption-icon {
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        color: #c85b86;
+      }
+
+      .caption-icon svg {
+        width: 24px;
+        height: 24px;
       }
 
       .photo-caption p {
@@ -326,7 +337,7 @@
       .photo-caption small {
         display: block;
         margin-top: 3px;
-        color: #675f47;
+        color: var(--muted);
         font-family: var(--sans);
         font-size: 9px;
         letter-spacing: .05em;
@@ -353,7 +364,7 @@
       }
 
       .benefit + .benefit {
-        border-left: 1px solid rgb(56 52 47 / 20%);
+        border-left: 1px solid rgb(73 51 61 / 20%);
       }
 
       .benefit-icon {
@@ -362,7 +373,7 @@
         height: 34px;
         flex: 0 0 auto;
         place-items: center;
-        border: 1px solid rgb(56 52 47 / 35%);
+        border: 1px solid rgb(73 51 61 / 35%);
         border-radius: 50%;
         color: var(--ink);
       }
@@ -511,7 +522,7 @@
 
       .quote p {
         margin: 19px 0 0;
-        color: #71684b;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 600;
         letter-spacing: .13em;
@@ -528,7 +539,7 @@
       .about-art {
         position: relative;
         min-height: 380px;
-        background: #dceafa;
+        background: var(--secondary);
       }
 
       .about-art img {
@@ -574,7 +585,7 @@
 
       .contact {
         padding: 86px 0;
-        background: var(--ink);
+        background: #5a3d4b;
         color: var(--white);
       }
 
@@ -601,7 +612,7 @@
       .contact-copy {
         max-width: 455px;
         margin: 16px 0 0;
-        color: #cbc4b9;
+        color: #eadde3;
         font-size: 13px;
         line-height: 1.8;
       }
@@ -620,8 +631,8 @@
 
       footer {
         padding: 22px 0;
-        background: #302d29;
-        color: #d3ccc2;
+        background: #3d2b34;
+        color: #eadde3;
       }
 
       .footer-inner {
@@ -640,6 +651,37 @@
         color: var(--white);
         font-weight: 600;
         letter-spacing: .04em;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 5;
+        display: grid;
+        width: 58px;
+        height: 58px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--primary-dark);
+        color: var(--white);
+        box-shadow: 0 5px 18px rgb(73 51 61 / 24%);
+        transition: transform .2s ease, background .2s ease;
+      }
+
+      .whatsapp-float:hover {
+        transform: translateY(-3px);
+        background: #86445e;
+      }
+
+      .whatsapp-float:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+      }
+
+      .whatsapp-float svg {
+        width: 27px;
+        height: 27px;
       }
 
       @media (max-width: 900px) {
@@ -668,6 +710,13 @@
 
         .shell {
           width: min(100% - 40px, 500px);
+        }
+
+        .whatsapp-float {
+          right: 18px;
+          bottom: 18px;
+          width: 54px;
+          height: 54px;
         }
 
         .nav {
@@ -760,7 +809,7 @@
         }
 
         .benefit + .benefit {
-          border-top: 1px solid rgb(255 253 249 / 36%);
+          border-top: 1px solid rgb(73 51 61 / 20%);
           border-left: 0;
         }
 
