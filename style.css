@@ -455,17 +455,22 @@
 
       .care-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1px;
         border: 1px solid var(--line);
+        background: var(--line);
       }
 
       .care-card {
+        grid-column: span 2;
         min-height: 224px;
         padding: 28px 27px;
+        background: var(--white);
       }
 
-      .care-card + .care-card {
-        border-left: 1px solid var(--line);
+      .care-card:nth-child(4),
+      .care-card:nth-child(5) {
+        grid-column: span 3;
       }
 
       .care-number {
@@ -485,7 +490,7 @@
       }
 
       .care-card p {
-        max-width: 290px;
+        max-width: 380px;
         margin: 0;
         color: var(--muted);
         font-size: 12px;
@@ -538,16 +543,16 @@
 
       .about-art {
         position: relative;
-        min-height: 380px;
+        min-height: 440px;
         background: var(--secondary);
       }
 
       .about-art img {
         display: block;
         width: 100%;
-        height: 380px;
+        height: 440px;
         object-fit: cover;
-        object-position: center 45%;
+        object-position: center 35%;
       }
 
       .about-art::after {
@@ -701,6 +706,19 @@
         .about-grid {
           gap: 52px;
         }
+
+        .care-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .care-card,
+        .care-card:nth-child(4) {
+          grid-column: span 1;
+        }
+
+        .care-card:nth-child(5) {
+          grid-column: span 2;
+        }
       }
 
       @media (max-width: 700px) {
@@ -842,14 +860,12 @@
           grid-template-columns: 1fr;
         }
 
-        .care-card {
+        .care-card,
+        .care-card:nth-child(4),
+        .care-card:nth-child(5) {
+          grid-column: auto;
           min-height: 0;
           padding: 23px;
-        }
-
-        .care-card + .care-card {
-          border-top: 1px solid var(--line);
-          border-left: 0;
         }
 
         .care-number {
